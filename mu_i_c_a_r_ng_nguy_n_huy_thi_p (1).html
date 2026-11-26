@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Muối của rừng">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0E1A15">
+<title>Muối của rừng — Nguyễn Huy Thiệp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1A15;--bg2:#08110D;--tx:#F1ECE0;--mu:#CCD5C6;--am:#E5B24E;--rd:#DA6449;--gr:#82C6A3;
+  --ln:rgba(241,236,224,.22);--pn:rgba(19,35,27,.84);--pn2:rgba(26,47,36,.92);
+  --sf:'Playfair Display','Noto Serif',Georgia,serif;
+  --sn:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif;
+  --mood:rgba(229,178,78,.30);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  width:100vw;height:100vh;height:-webkit-fill-available;height:100dvh;min-height:-webkit-fill-available;
+  background:var(--bg2);overflow:hidden;color:var(--tx);font-family:var(--sn);
+  touch-action:pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%;
+}
+/* Chế độ toàn màn hình tối ưu cho iPhone 13 Pro Max trên Safari */
+body.ios-fs{height:calc(var(--vh,1vh)*100);background:#08110D}
+body.ios-fs #APP{
+  height:calc(var(--vh,1vh)*100);
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+body.ios-fs #nv{opacity:.22;transform:translateX(-50%) scale(.92)}
+body.ios-fs #nv:hover,body.ios-fs #nv:active{opacity:1;transform:translateX(-50%) scale(1)}
+#ios-tip{
+  position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);
+  z-index:50;display:none;align-items:center;gap:12px;max-width:92vw;
+  background:rgba(12,24,19,.94);border:1px solid rgba(229,178,78,.55);border-radius:16px;
+  padding:10px 16px;color:var(--tx);font:500 15px/1.4 var(--sn);
+  backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.55);
+}
+#ios-tip.show{display:flex;animation:fadeIn .25s ease}
+#ios-tip b{color:var(--am)}
+#ios-tip button{
+  all:unset;cursor:pointer;flex:none;padding:4px 10px;border-radius:99px;
+  background:rgba(229,178,78,.2);color:var(--am);font-weight:700;font-size:14px;
+}
+
+/* ===== NỀN APP TRÀN VIỀN 100% + HIỆU ỨNG MÔI TRƯỜNG ĐA LỚP ===== */
+#APP{
+  position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;
+  background:radial-gradient(ellipse at 72% 14%, var(--mood), transparent 58%), linear-gradient(180deg, #13251c 0%, #09130e 100%);
+  transition:background 1.2s ease;
+}
+.bg-full{position:absolute;inset:0;pointer-events:none;transition:opacity .9s ease}
+#APP:not([data-n="0"]) .bg-full{opacity:.52}
+.bg-full svg{position:absolute;inset:0;width:100%;height:100%}
+.bg-full path{transition:transform 1.3s cubic-bezier(.2,.7,.2,1);transform:translateX(calc(var(--p,0)*var(--k)*-.9px + var(--mx,0)*var(--k)*-.6px))}
+
+/* Tia nắng rừng xuyên sương (God-rays) */
+.rays{
+  position:absolute;inset:-20% -10%;pointer-events:none;opacity:.38;
+  background:
+    conic-gradient(from 155deg at 76% -5%, transparent 0deg, rgba(229,178,78,.16) 14deg, transparent 28deg, rgba(130,198,163,.12) 44deg, transparent 60deg, rgba(229,178,78,.1) 76deg, transparent 96deg);
+  filter:blur(14px);animation:sway 16s ease-in-out infinite alternate;
+}
+@keyframes sway{from{transform:rotate(-3deg) scale(1)}to{transform:rotate(4deg) scale(1.06)}}
+
+.glow{
+  position:absolute;right:10%;top:4%;width:42vw;height:42vw;max-width:680px;max-height:680px;border-radius:50%;
+  background:radial-gradient(circle,var(--mood),transparent 68%);
+  transition:background 1.1s ease, transform 1s ease;
+  transform:translate(calc(var(--mx,0)*-26px), calc(var(--my,0)*-20px));
+  animation:breathe 7s ease-in-out infinite alternate;
+}
+@keyframes breathe{from{opacity:.82}to{opacity:1}}
+
+.spotlight{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(560px circle at var(--sx,50%) var(--sy,50%), rgba(229,178,78,.11), transparent 64%);
+}
+.mist{
+  position:absolute;left:-20%;right:-20%;bottom:5%;height:46%;
+  background:
+    radial-gradient(ellipse at 28% 50%,rgba(241,236,224,.12),transparent 58%),
+    radial-gradient(ellipse at 74% 62%,rgba(130,198,163,.14),transparent 60%);
+  animation:dr 32s ease-in-out infinite alternate;
+}
+@keyframes dr{to{transform:translateX(150px)}}
+
+/* Đom đóm, cánh hoa tử huyền, mưa xuân */
+.pt,.petals,.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pt i{
+  position:absolute;width:6px;height:6px;border-radius:50%;background:var(--am);
+  box-shadow:0 0 14px var(--am),0 0 26px rgba(229,178,78,.5);opacity:0;animation:fl linear infinite;
+}
+@keyframes fl{
+  0%{opacity:0;transform:translate(0,0) scale(.6)}
+  18%{opacity:.9}
+  80%{opacity:.6}
+  100%{opacity:0;transform:translate(var(--x),-460px) scale(.35)}
+}
+.petals b{
+  position:absolute;top:-28px;width:11px;height:11px;border-radius:62% 38% 72% 28%;
+  background:rgba(241,236,224,.8);box-shadow:0 0 12px rgba(241,236,224,.5);
+  opacity:0;animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.8)}
+  15%{opacity:.72}
+  85%{opacity:.6}
+  100%{opacity:0;transform:translate(var(--dx),106vh) rotate(360deg) scale(1.1)}
+}
+#APP[data-bloom="1"] .petals b{background:#fff;box-shadow:0 0 16px rgba(229,178,78,.85)}
+
+.rain s{
+  position:absolute;top:-80px;width:2px;height:56px;text-decoration:none;
+  background:linear-gradient(180deg,transparent,rgba(130,198,163,.42));
+  opacity:0;transition:opacity 1s;animation:raindrop linear infinite;
+}
+#APP[data-rain="1"] .rain s{opacity:.75}
+@keyframes raindrop{
+  0%{transform:translate(0,0) rotate(12deg)}
+  100%{transform:translate(-90px,115vh) rotate(12deg)}
+}
+
+/* ===== KHUNG SÂN KHẤU 16:9 TẬN DỤNG TỐI ĐA KHÔNG GIAN ===== */
+#G{
+  position:absolute;left:50%;top:50%;width:1920px;height:1080px;
+  overflow:hidden;font-size:34px;line-height:1.42;
+  transform:translate(-50%,-50%) scale(var(--sc,1));
+  perspective:1900px;
+}
+
+/* Khung slide + 8 kiểu chuyển cảnh đa dạng */
+.s{
+  position:absolute;inset:0;overflow:hidden;padding:42px 68px 82px;
+  display:flex;flex-direction:column;opacity:0;visibility:hidden;
+  transform-style:preserve-3d;
+}
+.s.on{opacity:1;visibility:visible;animation:var(--a,t0) .86s cubic-bezier(.22,.72,.2,1) both}
+.s.out{visibility:visible;opacity:1;animation:var(--o,o0) .52s cubic-bezier(.4,0,.2,1) both;pointer-events:none}
+@keyframes t0{from{opacity:0;transform:scale(1.06);filter:blur(8px)}}
+@keyframes t1{from{opacity:0;transform:translateX(calc(var(--dir,1)*180px)) rotateY(calc(var(--dir,1)*-11deg)) scale(.95)}}
+@keyframes t2{from{clip-path:circle(0% at 50% 52%);filter:brightness(1.18)}to{clip-path:circle(150% at 50% 52%);filter:brightness(1)}}
+@keyframes t3{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes t4{from{opacity:0;transform:translateY(80px) scale(.96);filter:blur(10px)}}
+@keyframes t5{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+@keyframes t6{from{opacity:0;transform:rotateX(12deg) translateY(50px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes t7{from{clip-path:inset(50% 0 50% 0);opacity:.4}to{clip-path:inset(0);opacity:1}}
+@keyframes o0{to{opacity:0;transform:scale(.94);filter:blur(6px)}}
+@keyframes o1{to{opacity:0;transform:translateX(calc(var(--dir,1)*-160px)) rotateY(calc(var(--dir,1)*9deg))}}
+@keyframes o4{to{opacity:0;transform:translateY(-56px);filter:blur(8px)}}
+
+.on .r{animation:up .76s cubic-bezier(.2,.78,.2,1) both;animation-delay:calc(.08s + var(--d,0)*.075s)}
+@keyframes up{from{opacity:0;transform:translateY(30px) scale(.98)}}
+
+/* ===== ĐẦU SLIDE & TYPOGRAPHY (>= 32px TUYỆT ĐỐI) ===== */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex:none}
+.k{
+  font:700 32px/1.2 var(--sn);letter-spacing:.08em;text-transform:uppercase;color:var(--am);
+  display:flex;align-items:center;gap:14px;
+}
+.k:before{content:"";width:32px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--am),var(--gr))}
+.bcm{display:flex;gap:12px}
+.bcm i{
+  font:700 32px/1 var(--sn);font-style:normal;width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;border:2px solid var(--ln);color:var(--mu);
+  background:rgba(19,35,27,.6);transition:all .4s;
+}
+.bcm i.on{
+  background:linear-gradient(135deg,#F2CA74,#D9A441);border-color:#F2CA74;color:#0E1A15;
+  box-shadow:0 0 24px rgba(229,178,78,.5);transform:scale(1.06);
+}
+h2{font:800 62px/1.1 var(--sf);margin:0 0 18px;flex:none;letter-spacing:-.01em}
+h2 em{
+  color:var(--am);font-weight:600;font-style:italic;
+  background:linear-gradient(120deg,#F5D488,#E2AE4B);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{font-size:34px;line-height:1.38;color:var(--mu);margin:-4px 0 18px;font-style:italic;flex:none}
+.lb{display:block;font:700 32px/1.2 var(--sn);color:var(--am);margin-bottom:8px;letter-spacing:.02em}
+.chip{
+  display:inline-block;border:1px solid rgba(229,178,78,.42);border-radius:99px;padding:8px 26px;
+  font-size:32px;line-height:1.25;margin:0 10px 10px 0;
+  background:linear-gradient(135deg,rgba(229,178,78,.14),rgba(130,198,163,.08));color:var(--tx);
+  box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.rd{--c:#DA6449;--l:#F5A08B}.gn{--c:#368E68;--l:#98DFBC}.amc{--c:#E5B24E;--l:#F5D284}
+
+/* ===== Ô CHỨA NỘI DUNG (GLASS CARD + SHIMMER + 3D TILT + GLOW) ===== */
+.cd,.bc,.qcard,.st-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg, rgba(28,50,39,.92) 0%, rgba(16,30,23,.92) 100%);
+  border:1px solid rgba(241,236,224,.18);border-radius:26px;
+  box-shadow:0 18px 42px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .32s, border-color .32s;
+  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+}
+/* Hiệu ứng vệt sáng lướt ngang (shimmer) khi slide mở ra */
+.cd:after,.bc:after,.qcard:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, transparent 25%, rgba(255,255,255,.09) 48%, transparent 70%);
+  transform:translateX(-120%);
+}
+.on .cd:after,.on .bc:after,.on .qcard:after{animation:sheen 1.3s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.35s + var(--d,0)*.1s)}
+@keyframes sheen{to{transform:translateX(130%)}}
+
+/* Ánh sáng bám chuột trong từng thẻ */
+.cd:before,.bc:before,.qcard:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(360px circle at var(--cx,50%) var(--cy,50%), rgba(229,178,78,.16), transparent 62%);
+}
+.cd:hover:before,.bc:hover:before,.qcard:hover:before{opacity:1}
+.cd:hover,.bc:hover,.qcard:hover{
+  --ty:-6px;border-color:rgba(229,178,78,.65);
+  box-shadow:0 24px 54px rgba(0,0,0,.52), 0 0 28px rgba(229,178,78,.16), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.cd{padding:24px 30px}
+.cd p{font-size:33px;line-height:1.42}
+
+/* Thanh tóm ý / Điểm nhấn cuối slide để lấp đầy không gian hài hòa */
+.footbar{
+  margin-top:20px;flex:none;display:flex;align-items:center;gap:20px;
+  background:linear-gradient(90deg, rgba(229,178,78,.16), rgba(130,198,163,.10));
+  border:1px solid rgba(229,178,78,.36);border-left:7px solid var(--am);
+  border-radius:20px;padding:18px 28px;
+}
+.footbar b{font:700 32px/1.2 var(--sn);color:var(--am);text-transform:uppercase;flex:none;letter-spacing:.04em}
+.footbar p{font-size:33px;line-height:1.36;color:var(--tx)}
+
+/* ===== SLIDE 1: BÌA ===== */
+.c1{justify-content:center;padding:50px 110px 230px 120px}
+.c1 h1{
+  font:800 156px/1.05 var(--sf);margin-bottom:28px;
+  background:linear-gradient(135deg,#FFFDF7 10%,#F2CA74 58%,#D99838 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 34px rgba(0,0,0,.5));
+  animation:titleGlow 5s ease-in-out infinite alternate;
+}
+@keyframes titleGlow{from{filter:drop-shadow(0 12px 26px rgba(229,178,78,.18))}to{filter:drop-shadow(0 16px 42px rgba(229,178,78,.42))}}
+.au{font-size:46px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx)}
+.au span{color:var(--am);margin-left:26px}
+.il,.bd{position:absolute;pointer-events:none}
+.bd{width:48px;height:24px;color:var(--tx);opacity:.55;left:-60px}
+.on .bd{animation:fly 18s linear infinite}
+@keyframes fly{to{transform:translate(2140px,-80px)}}
+
+/* ===== SLIDE 2: LỘ TRÌNH ĐẦY ĐẶN ===== */
+.rt{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative;flex:1;align-items:stretch;margin-top:16px}
+.rt:before{content:"";position:absolute;left:70px;right:70px;top:92px;border-top:3px dashed rgba(229,178,78,.55);z-index:0}
+.st{
+  position:relative;z-index:1;display:flex;flex-direction:column;padding:28px 26px;
+  background:linear-gradient(155deg,rgba(26,47,36,.92),rgba(15,28,21,.92));
+  border:1px solid rgba(241,236,224,.2);border-top:6px solid var(--am);border-radius:28px;
+  box-shadow:0 18px 40px rgba(0,0,0,.38);
+}
+.st b{
+  display:grid;place-items:center;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(229,178,78,.24),#0E1A15 72%);
+  border:3px solid var(--am);font:800 52px var(--sf);color:var(--am);
+  box-shadow:0 0 28px rgba(229,178,78,.28);margin-bottom:24px;
+}
+.st h3{font:700 40px/1.2 var(--sf);margin-bottom:14px;color:var(--tx)}
+.st .desc{font-size:32px;line-height:1.38;color:var(--mu);flex:1}
+.st .am{
+  margin-top:18px;display:inline-block;align-self:flex-start;
+  padding:6px 20px;border-radius:99px;background:rgba(229,178,78,.16);
+  border:1px solid rgba(229,178,78,.45);color:var(--am);font:700 32px var(--sn);
+}
+.wk2{position:absolute;left:0;top:14px;width:44px;height:80px;color:var(--am);z-index:2}
+.on .wk2{animation:walk 4.6s .4s ease-in-out both}
+@keyframes walk{to{transform:translateX(1700px)}}
+
+/* ===== BỐ CỤC 2 CỘT ẢNH CẢNH + CHỮ ===== */
+.sp2{display:flex;gap:48px;flex:1;min-height:0;align-items:stretch}
+.sp2.rv{flex-direction:row-reverse}
+.pn{
+  flex:none;width:540px;border-radius:28px;overflow:hidden;border:1px solid rgba(229,178,78,.32);
+  box-shadow:0 28px 64px rgba(0,0,0,.52);position:relative;
+}
+.pn svg{width:100%;height:100%;display:block}
+.on .pn svg{animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.13)}}
+.tx{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0;gap:18px}
+.tx h2{font-size:56px;margin-bottom:6px}
+.ch{
+  padding:24px 28px;border-radius:24px;border:1px solid rgba(241,236,224,.16);
+  border-left:8px solid var(--c);
+  background:linear-gradient(145deg, rgba(26,47,36,.9), rgba(16,30,23,.9));
+  box-shadow:0 14px 32px rgba(0,0,0,.32);
+}
+.ch h3{font:700 36px/1.22 var(--sn);color:var(--l);margin-bottom:8px}
+.ch p{font-size:33px;line-height:1.42;color:var(--tx)}
+
+.vt{border-left:4px solid var(--am);padding-left:38px;display:flex;flex-direction:column;justify-content:space-between;flex:1;padding-top:6px;padding-bottom:6px}
+.vt div{
+  display:flex;gap:24px;position:relative;align-items:center;
+  background:linear-gradient(145deg,rgba(26,47,36,.88),rgba(16,30,23,.88));
+  border:1px solid rgba(241,236,224,.16);border-radius:22px;padding:18px 26px;
+}
+.vt div:before{
+  content:"";position:absolute;left:-50px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;
+  background:var(--am);box-shadow:0 0 0 8px rgba(229,178,78,.24);
+}
+.vt b{flex:none;width:240px;font:800 38px/1.18 var(--sf);color:var(--am)}
+.vt span{font-size:33px;line-height:1.38}
+
+/* ===== THẺ + LƯỚI GIÃN ĐẦY KHÔNG GIAN ===== */
+.gr{display:grid;gap:26px;flex:1;align-items:stretch}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.bc{
+  border-top:7px solid var(--c,var(--am));padding:30px 30px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.bc.l{text-align:left;justify-content:flex-start}
+.ib{
+  width:132px;height:132px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(241,236,224,.12),rgba(241,236,224,.03));
+  border:2px solid var(--c,var(--am));color:var(--c,var(--am));flex:none;position:relative;
+  box-shadow:0 0 26px rgba(0,0,0,.28);
+}
+.ib:after{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  border:2px dashed var(--c,var(--am));opacity:.38;animation:spin 24s linear infinite;
+}
+.ib svg{width:74px;height:74px;animation:iconFloat 4s ease-in-out infinite alternate}
+@keyframes iconFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.sm .ib{width:110px;height:110px;margin-bottom:16px}.sm .ib svg{width:62px;height:62px}
+.bc.l .ib{margin-left:0}
+.bc h3{font:800 42px/1.16 var(--sf);margin-bottom:14px;color:var(--tx)}
+.sm .bc h3{font-size:38px}
+.bc p{font-size:33px;line-height:1.42;color:var(--mu)}
+.bc p.t{color:var(--tx)}
+
+/* Hàng ngang giãn đều toàn khung */
+.rows{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:space-between}
+.rw{display:flex;gap:26px;align-items:center;flex:1}
+.rw .ib{width:98px;height:98px;margin:0;flex:none}.rw .ib svg{width:54px;height:54px}
+.rw>h3{flex:none;width:220px;font:800 40px/1.15 var(--sf);color:var(--c)}
+.rw>p,.rw .t p{font-size:33px;line-height:1.4}
+.rw .t h3{font:700 37px/1.2 var(--sn);color:var(--c);margin-bottom:6px}
+.rw.cd{padding:18px 28px;border-left:7px solid var(--c)}
+
+/* Slide riêng trình bày 3 câu hỏi */
+.qwrap{display:flex;flex-direction:column;gap:24px;flex:1;justify-content:space-between}
+.qcard{
+  display:flex;gap:30px;align-items:center;flex:1;
+  border-left:9px solid var(--c,var(--am));padding:24px 36px;
+}
+.qnum{
+  flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(229,178,78,.22),transparent 72%);
+  border:3px solid var(--c,var(--am));font:800 50px var(--sf);color:var(--c,var(--am));
+  box-shadow:0 0 24px rgba(0,0,0,.35);
+}
+.qbody h3{font:700 32px/1.2 var(--sn);color:var(--c,var(--am));text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.qbody p{font:600 37px/1.38 var(--sf);color:var(--tx)}
+
+/* Dòng chảy & Chặng hành trình */
+.fw{display:flex;align-items:center;flex-wrap:wrap;gap:12px 0;justify-content:center;margin:6px 0 20px}
+.fw .ar{color:var(--am);font-size:40px;padding:0 14px;font-weight:700}
+.cz{flex:1;display:flex;flex-direction:column}
+.cz h3{font:700 35px/1.2 var(--sn);color:var(--l);margin-bottom:10px}
+.cz .g2{flex:1;align-items:stretch}
+.cz .cd{border-top:6px solid var(--c);padding:20px 26px;display:flex;flex-direction:column;justify-content:center}
+.cz-wrap{display:flex;flex-direction:column;gap:22px;flex:1}
+.quote{
+  border-left:7px solid var(--am);background:linear-gradient(90deg,rgba(229,178,78,.14),rgba(229,178,78,.04));
+  border-radius:0 22px 22px 0;padding:20px 28px;font:italic 500 34px/1.42 var(--sf);color:#F7E7C2;
+}
+
+/* Sơ đồ 4 chặng SVG */
+.cv-box{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,rgba(20,38,29,.78),rgba(12,24,18,.82));
+  border:1px solid rgba(241,236,224,.16);border-radius:28px;padding:18px 20px;
+}
+.cv{width:100%;height:auto;overflow:visible}
+.cv text{font:500 32px var(--sn);fill:var(--mu)}
+.cv .n{font:800 38px var(--sf);fill:#0E1A15;text-anchor:middle}
+.cv .t1{font:700 33px var(--sn);fill:#F1ECE0}
+.cv .t2{font:500 32px var(--sn);fill:#C6CFC0}
+.cv .md{font:italic 600 33px var(--sf);fill:#E5B24E}
+.dw{stroke-dasharray:2200}.on .dw{animation:dw 2s .35s ease both}@keyframes dw{from{stroke-dashoffset:2200}}
+.cv circle{transform-box:fill-box;transform-origin:center}
+.on .cv circle{animation:pop .55s both;animation-delay:calc(.45s + var(--d)*.32s)}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+
+/* Mind Map mở rộng tối đa không gian */
+.mmS{padding:0}.mmS .top{position:absolute;left:68px;right:68px;top:40px}
+.mmS>svg{position:absolute;inset:0;width:1920px;height:1080px}
+.mmS>svg.rg{inset:auto;left:715px;top:305px;width:490px;height:490px}
+.on .rg{animation:spin 48s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bx{position:absolute;width:700px;padding:24px 30px;border-left:7px solid var(--am)}
+.bx h3{font:800 42px/1.15 var(--sf);color:var(--am);margin-bottom:10px}
+.bx p{font-size:32px;line-height:1.4;margin:5px 0;color:var(--tx)}
+.ct{
+  position:absolute;left:745px;top:335px;width:430px;height:430px;border-radius:50%;
+  display:grid;place-content:center;text-align:center;
+  background:radial-gradient(circle,rgba(229,178,78,.36),rgba(19,35,27,.97) 72%);
+  border:3px solid var(--am);box-shadow:0 0 60px rgba(229,178,78,.34);
+  animation:pulseRing 4s ease-in-out infinite alternate;
+}
+@keyframes pulseRing{from{box-shadow:0 0 42px rgba(229,178,78,.28)}to{box-shadow:0 0 74px rgba(229,178,78,.52)}}
+.ct b{font:800 54px/1.12 var(--sf)}.ct span{font-size:33px;color:var(--mu);margin-top:10px}
+.mm-line{stroke-dasharray:10 10;animation:dashMove 18s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-240}}
+
+/* ===== THANH TIẾN TRÌNH PHÁT SÁNG & ĐIỀU KHIỂN NỔI ===== */
+#pg{position:fixed;left:0;right:0;top:0;height:6px;background:rgba(241,236,224,.1);z-index:20}
+#pg i{
+  display:block;height:100%;width:0;position:relative;
+  background:linear-gradient(90deg,var(--gr),var(--am));transition:width .5s cubic-bezier(.2,.8,.2,1);
+}
+#pg i:after{
+  content:"";position:absolute;right:-4px;top:-3px;width:12px;height:12px;border-radius:50%;
+  background:#FFF8E6;box-shadow:0 0 14px var(--am),0 0 24px var(--am);
+}
+#nv{
+  position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;background:rgba(12,24,19,.88);
+  border:1px solid rgba(241,236,224,.22);border-radius:99px;padding:6px 14px;
+  backdrop-filter:blur(14px);opacity:.65;transition:opacity .3s,transform .3s;z-index:20;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+#nv:hover,#nv:focus-within{opacity:1;transform:translateX(-50%) translateY(-2px)}
+#nv button{
+  all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;font-size:22px;color:var(--tx);transition:background .2s,transform .15s;
+}
+#nv button:hover{background:rgba(229,178,78,.2);color:var(--am)}
+#nv button:active{transform:scale(.9)}
+#nv button:focus-visible{outline:2px solid var(--am)}
+#cn{font:600 18px var(--sn);min-width:80px;text-align:center;color:var(--tx)}
+
+/* Lưới tổng quan slide (phím O) */
+#ov{
+  position:fixed;inset:0;z-index:40;background:rgba(8,16,12,.95);backdrop-filter:blur(16px);
+  display:none;flex-direction:column;padding:calc(28px + env(safe-area-inset-top,0px)) 36px 32px;overflow-y:auto;
+}
+#ov.open{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}}
+.ov-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.ov-hd h3{font:700 28px var(--sf);color:var(--am)}
+.ov-hd button{all:unset;cursor:pointer;padding:8px 20px;border-radius:99px;border:1px solid var(--ln);font-size:18px;color:var(--tx)}
+.ov-hd button:hover{background:rgba(237,232,218,.14)}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ov-item{
+  cursor:pointer;background:rgba(22,38,30,.9);border:1px solid var(--ln);border-radius:16px;
+  padding:14px 18px;text-align:left;transition:all .2s;color:var(--tx);
+}
+.ov-item:hover,.ov-item.cur{border-color:var(--am);background:rgba(229,178,78,.16);transform:translateY(-2px)}
+.ov-item b{display:block;font-size:14px;color:var(--am);margin-bottom:4px;letter-spacing:.05em}
+.ov-item span{display:block;font-size:17px;line-height:1.35}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+  .mist,.pt,.petals,.rain,.rays,.s.out{display:none}
+}
+</style>
+</head>
+<body>
+<div id="pg"><i></i></div>
+<div id="APP" data-n="0" data-bloom="0" data-rain="0">
+  <div class="bg-full">
+    <svg viewBox="-100 0 2120 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path style="--k:10" fill="#14261d" d="M-100 760L120 600 260 680 460 470 640 640 860 520 1060 690 1280 450 1480 620 1700 540 1900 650 2020 600V1080H-100Z"/>
+      <path style="--k:22" fill="#101f18" d="M-100 860L180 700 340 780 600 620 820 760 1040 650 1300 800 1560 690 1780 790 2020 720V1080H-100Z"/>
+      <path style="--k:38" fill="#0a140f" d="M-100 960L200 860 420 930 700 840 980 940 1260 870 1540 950 1820 880 2020 930V1080H-100Z"/>
+    </svg>
+    <div class="rays"></div>
+    <div class="glow"></div>
+    <div class="mist"></div>
+    <div class="pt" id="pt"></div>
+    <div class="petals" id="petals"></div>
+    <div class="rain" id="rain"></div>
+  </div>
+  <div class="spotlight"></div>
+
+  <main id="G" data-n="0">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="hunter" viewBox="0 0 120 220" fill="currentColor"><circle cx="58" cy="36" r="13"/><path d="M36 30h44l-8-16H44zM40 54h36l10 72-16 4-2 84H66l-6-66-6 66H42l-2-84-16-4z"/><path d="M14 66L112 28l3 8-98 38z"/></symbol>
+      <symbol id="monkey" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="26" r="16"/><circle cx="32" cy="26" r="7"/><circle cx="68" cy="26" r="7"/><ellipse cx="50" cy="66" rx="22" ry="26"/><path d="M70 84c24 2 26-32 8-38" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+      <symbol id="leaf" viewBox="0 0 100 100" fill="currentColor"><path d="M8 92C6 44 38 8 92 8 94 60 60 94 8 92Z"/><path d="M8 92L64 36" stroke="#0E1A15" stroke-width="3" fill="none"/></symbol>
+      <symbol id="flower" viewBox="0 0 80 100" fill="currentColor"><path d="M40 98V40" stroke="currentColor" stroke-width="4" fill="none"/><circle cx="40" cy="14" r="7"/><circle cx="26" cy="26" r="6"/><circle cx="54" cy="26" r="6"/><circle cx="40" cy="30" r="6"/><circle cx="30" cy="42" r="5"/><circle cx="50" cy="42" r="5"/></symbol>
+      <symbol id="bird" viewBox="0 0 40 20" fill="currentColor"><path d="M0 8Q10-2 20 9Q30-2 40 8Q30 6 20 16Q10 6 0 8Z"/></symbol>
+      <symbol id="book" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M8 16c14-4 24-2 32 6 8-8 18-10 32-6v50c-14-4-24-2-32 6-8-8-18-10-32-6zM40 22v50"/></symbol>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16261E"/><stop offset="1" stop-color="#0B1510"/></linearGradient>
+      <radialGradient id="glowA"><stop offset="0" stop-color="#E5B24E" stop-opacity=".52"/><stop offset="1" stop-color="#E5B24E" stop-opacity="0"/></radialGradient>
+      <radialGradient id="glowR"><stop offset="0" stop-color="#DA6449" stop-opacity=".5"/><stop offset="1" stop-color="#DA6449" stop-opacity="0"/></radialGradient>
+      <radialGradient id="glowG"><stop offset="0" stop-color="#82C6A3" stop-opacity=".46"/><stop offset="1" stop-color="#82C6A3" stop-opacity="0"/></radialGradient>
+      <symbol id="tree" viewBox="0 0 60 120" fill="currentColor"><path d="M30 0L52 40H8zM30 28L56 72H4zM30 58L60 104H0z"/><rect x="26" y="100" width="8" height="20"/></symbol>
+      <symbol id="gun" viewBox="0 0 120 40" fill="currentColor"><path d="M2 8h86l10 8h20v6H98l-8 4H60v14H44V26H2z"/></symbol>
+      <symbol id="snow" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 6v68M6 40h68M16 16l48 48M64 16L16 64"/></symbol>
+      <symbol id="bubble" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h40v26H28l-10 10V38H8zM36 44h36v22h-8v10l-12-10H36z"/></symbol>
+      <symbol id="mist" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52c12-14 22 6 34-6s22-20 34-6M12 30c10-10 18 4 28-4"/><circle cx="62" cy="14" r="5"/></symbol>
+      <symbol id="salt" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 6l28 18v32L40 74 12 56V24zM12 24l28 18 28-18M40 42v32"/></symbol>
+      <symbol id="clock" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="32"/><path d="M40 20v22l14 8"/></symbol>
+      <symbol id="cliff" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l26 46 12-20 8 10 20-36M10 72h60"/></symbol>
+      <symbol id="person" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="14" r="10"/><path d="M40 26v26M18 38h44M40 52l-14 22M40 52l14 22"/></symbol>
+      <symbol id="tip" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M12 68L58 22"/><circle cx="64" cy="16" r="7" fill="currentColor"/></symbol>
+      <symbol id="heart" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 68S12 50 12 28a15 15 0 0 1 28-7 15 15 0 0 1 28 7c0 22-28 40-28 40z"/></symbol>
+    </defs></svg>
+
+    <!-- Slide 1: Bìa -->
+    <section class="s c1 on" id="cv" data-title="Bìa: Muối của rừng" data-mood="gold">
+      <h1 class="r">Muối của rừng</h1>
+      <p class="au r">Nguyễn Huy Thiệp <span>1950 – 2021</span></p>
+      <svg class="il r" style="right:250px;bottom:140px;width:86px;height:156px;color:#06100b"><use href="#hunter"/></svg>
+      <svg class="il r" style="left:1020px;bottom:170px;width:70px;height:70px;color:#06100b"><use href="#monkey"/></svg>
+      <svg class="il r" style="left:1100px;bottom:170px;width:56px;height:56px;color:#06100b"><use href="#monkey"/></svg>
+      <svg class="il r" style="left:1164px;bottom:170px;width:40px;height:40px;color:#06100b"><use href="#monkey"/></svg>
+      <svg class="bd" style="top:175px"><use href="#bird"/></svg>
+      <svg class="bd" style="top:240px;animation-delay:2.2s"><use href="#bird"/></svg>
+      <svg class="bd" style="top:138px;animation-delay:4.6s"><use href="#bird"/></svg>
+    </section>
+  </main>
+</div>
+
+<div id="nv">
+  <button id="bp" aria-label="Slide trước" title="Trước (←)">‹</button>
+  <span id="cn">1 / 28</span>
+  <button id="bn" aria-label="Slide sau" title="Sau (→ / Space)">›</button>
+  <button id="bo" aria-label="Tổng quan slide" title="Tổng quan (O)">⊞</button>
+  <button id="bf" aria-label="Toàn màn hình" title="Toàn màn hình (F)">⛶</button>
+</div>
+
+<div id="ios-tip" role="status" aria-live="polite">
+  <span><b>Safari iPhone:</b> Đã bật tràn viền. Để ẩn hẳn thanh địa chỉ, chạm <b>Chia sẻ (↑)</b> → <b>Thêm vào MH chính</b> (xoay ngang để xem đẹp nhất).</span>
+  <button id="ios-tip-x" aria-label="Đóng thông báo">Đóng</button>
+</div>
+<div id="ov" aria-hidden="true">
+  <div class="ov-hd">
+    <h3>Tổng quan bài thuyết trình · Muối của rừng</h3>
+    <button id="ovc">Đóng (Esc)</button>
+  </div>
+  <div class="ov-grid" id="ovg"></div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],R=(a,f)=>a.map(f).join('');
+const AM='#E5B24E',RD='#DA6449',GR='#82C6A3',I=id=>`<svg><use href="#${id}"/></svg>`;
+
+/* ===== Minh họa SVG cho từng cảnh truyện ===== */
+const U=(id,x,y,w,h,c,e='')=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}" style="color:${c}" ${e}/>`;
+const SP=(x,b,h)=>`<path d="M${x} ${b}C${x-8} ${b-h*.4} ${x+26} ${b-h*.7} ${x} ${b-h}" stroke="#82C6A3" stroke-width="6" fill="none"/>`+R([...Array(42)],(_,i)=>{const t=i/41,a=i*2.4;return`<circle cx="${x+Math.sin(t*5)*22+Math.cos(a)*(26+t*52)*(1-t*.5)|0}" cy="${b-t*h*.85+Math.sin(a)*18|0}" r="${7+i%3*3}" fill="#F1ECE0" opacity=".${6+i%4}"/>`});
+const RN=R([...Array(18)],(_,i)=>`<path d="M${i*36+10} ${i*97%320} l-12 52" stroke="#82C6A3" stroke-opacity=".4" stroke-width="3"/>`);
+const TR2=U('tree',20,440,110,220,'#0a140f')+U('tree',475,480,95,185,'#0a140f');
+const FG={
+  book:U('book',130,220,340,340,'#E5B24E'),
+  hunt:U('hunter',140,345,190,348,'#050b08')+U('monkey',420,455,92,92,'#050b08')+`<circle cx="466" cy="501" r="64" fill="none" stroke="#DA6449" stroke-width="4"/><path d="M466 418v38M466 546v38M383 501h38M511 501h38" stroke="#DA6449" stroke-width="4"/>`,
+  chase:U('monkey',120,460,160,160,'#050b08')+U('monkey',260,480,145,145,'#050b08')+U('gun',385,350,150,50,'#DA6449','transform="rotate(-28 460 375)"'),
+  abyss:`<path d="M0 420L230 440 270 790H0Z" fill="#050b08"/><path d="M600 380L380 405 330 790H600Z" fill="#050b08"/><ellipse cx="300" cy="640" rx="150" ry="50" fill="#F1ECE0" opacity=".2"/><path d="M250 380L290 450M300 370L340 440" stroke="#DA6449" stroke-opacity=".55" stroke-width="3" stroke-dasharray="4 8"/>`+U('gun',215,520,120,40,'#DA6449','transform="rotate(50 275 540)"')+U('monkey',330,440,84,84,'#050b08','transform="rotate(35 372 482)"')+U('monkey',445,295,95,95,'#050b08'),
+  rescue:U('monkey',150,445,250,250,'#050b08')+U('monkey',45,600,90,90,'#050b08')+U('leaf',405,600,110,110,'#82C6A3')+U('leaf',470,545,84,84,'#4f8a6d'),
+  flower:SP(300,700,430)+RN,
+  family:U('monkey',100,465,230,230,'#050b08')+U('monkey',315,500,195,195,'#050b08')+U('monkey',468,605,92,92,'#050b08'),
+  final:SP(300,700,435)+RN+U('monkey',68,595,102,102,'#050b08')+U('monkey',430,615,82,82,'#050b08')
+};
+const SC=(g,fg)=>`<svg viewBox="0 0 600 790" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="790" fill="url(#sky)"/><circle cx="330" cy="390" r="275" fill="url(#${g})"/><path d="M0 520L90 400 170 470 290 330 400 450 500 380 600 470V790H0Z" fill="#14261d"/><path d="M0 610L120 510 230 580 360 480 480 570 600 530V790H0Z" fill="#101f18"/><path d="M0 720L150 670 300 720 450 660 600 710V790H0Z" fill="#0a140f"/>${TR2}${fg}</svg>`;
+
+/* ===== Khuôn thành phần tái sử dụng (tối ưu mật độ, chữ >= 32px) ===== */
+const PR=['I','II','III','IV'];
+const TOP=(p,t)=>`<div class="top r"><div class="k">${t}</div><div class="bcm">${PR.map((x,i)=>`<i class="${i==p?'on':''}">${x}</i>`).join('')}</div></div>`;
+const H2=h=>`<h2 class="r">${h}</h2>`;
+const SPL=(sc,side,p,t,h,b)=>TOP(p,t)+`<div class="sp2 ${side}"><div class="pn r">${sc}</div><div class="tx">${H2(h)}${b}</div></div>`;
+const PG=(p,t,h,b)=>TOP(p,t)+H2(h)+b;
+const ME=(c,t,x)=>`<div class="ch cd r ${c}"><h3>${t}</h3><p>${x}</p></div>`;
+const BC=(c,ic,h,p,cl='')=>`<div class="bc r ${cl}" style="--c:${c}"><div class="ib">${I(ic)}</div><h3>${h}</h3>${p?`<p>${p}</p>`:''}</div>`;
+const GRD=(n,b,c='')=>`<div class="gr ${c}" style="grid-template-columns:repeat(${n},1fr)">${b}</div>`;
+const RW=(ic,c,h,p)=>`<div class="rw cd r" style="--c:${c}"><div class="ib">${I(ic)}</div><h3>${h}</h3><p>${p}</p></div>`;
+const RT=(ic,c,h,p)=>`<div class="rw cd r" style="--c:${c}"><div class="ib">${I(ic)}</div><div class="t"><h3>${h}</h3><p>${p}</p></div></div>`;
+const CZ=(c,t,a,b)=>`<div class="cz r ${c}"><h3>${t}</h3><div class="g2"><div class="cd"><span class="lb">Hành trình đi săn</span><p>${a}</p></div><div class="cd"><span class="lb">Trải nghiệm & nhận thức</span><p>${b}</p></div></div></div>`;
+const FT=(l,t)=>`<div class="footbar r"><b>${l}</b><p>${t}</p></div>`;
+const MX=(c,t,l)=>`<div class="cd bx r" style="${c}"><h3>${t}</h3>${l.map(x=>`<p>${x}</p>`).join('')}</div>`;
+
+const P4=[[210,165],[635,285],[1065,205],[1490,95]];
+const N4=['1. Ra rừng săn bắn','2. Trèo núi bắt khỉ','3. Cứu chữa khỉ đực','4. Phóng sinh'];
+const S4=['& gây biến cố','& rơi vào trần trụi','& thấu cảm loài vật','& gặp “Muối của rừng”'];
+const M4=['tự tin → kinh hoàng','kiệt sức, lố bịch','trắc ẩn, xấu hổ','phục thiện, thanh thản'];
+
+/* ===== 27 Slide tiếp theo (Tổng 28 slide, tối ưu lấp đầy không gian) ===== */
+const SLIDES=[
+/* 2 */ {title:'Lộ trình bài thuyết trình', mood:'gold', html:
+  TOP(-1,'TỔNG QUAN BÀI THUYẾT TRÌNH')+H2('Bốn phần của <em>bài trình bày</em>')+
+  '<div class="rt"><svg class="wk2"><use href="#hunter"/></svg>'+
+  R([
+    ['I','Tác giả & tác phẩm','Tiểu sử Nguyễn Huy Thiệp, phong cách nghệ thuật và hồ sơ tác phẩm.','Slide 3 – 6'],
+    ['II','Tóm tắt tác phẩm','Toàn bộ diễn biến chuyến đi săn của ông Diểu từ nổ súng đến hoa tử huyền.','Slide 7 – 11'],
+    ['III','Khám phá văn bản','Giải đáp chi tiết 3 câu hỏi trọng tâm về nhan đề, sơ đồ và tâm lí nhân vật.','Slide 12 – 25'],
+    ['IV','Tổng kết & Mind Map','Khái quát giá trị nội dung, nghệ thuật, biểu tượng và sơ đồ tư duy.','Slide 26 – 28']
+  ],x=>`<div class="st cd r"><b>${x[0]}</b><h3>${x[1]}</h3><p class="desc">${x[2]}</p><span class="am">${x[3]}</span></div>`)+'</div>'
+},
+
+/* 3 */ {title:'I. Tác giả Nguyễn Huy Thiệp', mood:'gold', html:
+  SPL(SC('glowA',FG.book),'',0,'PHẦN I · GIỚI THIỆU CHUNG','Tác giả <em>Nguyễn Huy Thiệp</em>','<div class="vt r">'+
+  R([
+    ['1950 – 2021','Quê ở thành phố Hà Nội.'],
+    ['Năm 1972','Tốt nghiệp Trường Đại học Sư phạm Hà Nội.'],
+    ['10 năm','Từng có mười năm dạy học ở miền núi Tây Bắc.'],
+    ['Đa thể loại','Sáng tác truyện ngắn, tiểu thuyết, thơ, kịch, tiểu luận — truyện ngắn là thành tựu đặc sắc nhất.']
+  ],x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`)+'</div>')
+},
+
+/* 4 */ {title:'I. Phong cách nghệ thuật tác giả', mood:'gold', html:
+  PG(0,'PHẦN I · TÁC GIẢ','Phong cách nghệ thuật <em>đặc sắc</em>',
+  GRD(3,
+    BC(AM,'snow','Cái nhìn sắc lạnh','Quan sát thẳng thắn, sâu sắc về hiện thực đời sống và lịch sử.')+
+    BC(GR,'tip','Bút pháp cô đọng','Lối viết dồn nén, hàm súc, giàu sức gợi mở và dư âm triết lí.')+
+    BC(RD,'bubble','Giàu tính đối thoại','Ngôn ngữ đa thanh, thể hiện sự phức tạp và bí ẩn của đời sống.')
+  )+FT('Dấu ấn','Truyện ngắn là thành tựu đặc sắc nhất, mở ra chiều sâu nhận thức mới cho văn xuôi hiện đại.'))
+},
+
+/* 5 */ {title:'I. Các tác phẩm tiêu biểu', mood:'gold', html:
+  PG(0,'PHẦN I · TÁC GIẢ','Một số <em>tác phẩm tiêu biểu</em>',
+  '<div class="rows">'+
+    RW('book',AM,'1987','Tướng về hưu (tập truyện ngắn).')+
+    RW('mist',GR,'1989','Những ngọn gió Hua Tát.')+
+    RW('bubble',AM,'1995','Như những ngọn gió (tuyển tập truyện ngắn và kịch).')+
+    RW('book',GR,'2003','Tuổi hai mươi yêu dấu (tiểu thuyết).')+
+    RW('tip',AM,'2006','Giăng lưới bắt chim (tập tiểu luận).')+
+  '</div>')
+},
+
+/* 6 */ {title:'I. Tác phẩm Muối của rừng', mood:'green', html:
+  PG(0,'PHẦN I · TÁC PHẨM','Giới thiệu chung <em>“Muối của rừng”</em>',
+  '<div class="rows">'+
+    RT('clock',AM,'Hoàn cảnh sáng tác & công bố','Sáng tác năm 1986; được in lần đầu trên báo Văn nghệ năm 1987.')+
+    RT('leaf',GR,'Chủ đề tư tưởng nổi bật','Thể hiện quan niệm của Nguyễn Huy Thiệp về mối quan hệ giữa con người với đời sống tự nhiên — dựa trên sự quan sát sâu sắc bản tính tự nhiên tốt đẹp của con người.')+
+    RT('mist',RD,'Đặc sắc nghệ thuật','Nổi bật với cách kể chuyện từ nhiều điểm nhìn và việc sử dụng một số chi tiết kì ảo.')+
+  '</div>')
+},
+
+/* 7 */ {title:'II. Tóm tắt (1/5): Đi săn & bắn khỉ đực', mood:'red', html:
+  SPL(SC('glowA',FG.hunt),'',1,'PHẦN II · TÓM TẮT TÁC PHẨM (1/5)','Vào rừng đi săn & <em>bắn hạ khỉ đực</em>',
+    ME('rd','Khởi đầu chuyến săn','Buổi sáng mùa xuân, ông Diểu mang khẩu súng hai nòng được con trai tặng vào rừng sâu đi săn.')+
+    ME('rd','Phát hiện & nổ súng','Bắt gặp gia đình khỉ (khỉ đực đầu đàn, khỉ cái, khỉ con). Lợi dụng lúc khỉ cái mải bắt rận cho con mà lơ là canh gác, ông tì súng vào chạc cây bắn trúng vai khỉ đực khiến nó ngã nhào.')
+  )
+},
+
+/* 8 */ {title:'II. Tóm tắt (2/5): Khỉ cái cứu chồng', mood:'red', html:
+  SPL(SC('glowR',FG.chase),'rv',1,'PHẦN II · TÓM TẮT TÁC PHẨM (2/5)','Khỉ cái cứu chồng & <em>ông Diểu ném súng</em>',
+    ME('amc','Khỉ cái liều mình cứu khỉ đực','Khi ông Diểu định bóp cò lần nữa, khỉ cái kinh hoàng vứt bịch khỉ đực xuống đất chạy biến đi, rồi lại quay lại dìu khỉ đực cùng chạy trốn.')+
+    ME('rd','Cơn bực tức của người đi săn','Thấy hai con khỉ vừa chạy vừa dìu nhau và khỉ cái cứ hơ hơ đôi chân vòng kiềng như trêu ngươi mình, ông bực mình lấy đà ném mạnh khẩu súng văng về phía trước.')
+  )
+},
+
+/* 9 */ {title:'II. Tóm tắt (3/5): Biến cố Hõm Chết', mood:'red', html:
+  SPL(SC('glowR',FG.abyss),'',1,'PHẦN II · TÓM TẮT TÁC PHẨM (3/5)','Biến cố tại <em>vực sâu Hõm Chết</em>',
+    ME('rd','Khỉ con cướp súng','Bất ngờ từ mô đá, con khỉ con xuất hiện, túm lấy dây súng kéo lê trên đất rồi chạy cuống cuồng.')+
+    ME('rd','Mất súng nơi vực sâu','Ông Diểu đuổi theo tới sát bờ vực (vùng Hõm Chết). Khỉ con lao xuống vực cùng khẩu súng trong tiếng rú thê thảm; sương mù đùn lên kinh dị khiến ông kinh hoàng tháo chạy ngược trở lại.')
+  )
+},
+
+/* 10 */ {title:'II. Tóm tắt (4/5): Cứu chữa & cảnh trần truồng', mood:'green', rain:1, html:
+  SPL(SC('glowG',FG.rescue),'rv',1,'PHẦN II · TÓM TẮT TÁC PHẨM (4/5)','Cứu chữa khỉ đực & <em>cảnh trần truồng</em>',
+    ME('gn','Động lòng trắc ẩn','Thấy khỉ đực nằm vắt trên mỏm đá, ông cởi giày và quần áo ngoài vắt lên cành cây duối leo lên; xót thương trước bả vai vỡ và tiếng rên như trẻ con, ông đắp lá cỏ Lào, lấy quần lót băng bó rồi bế xuống.')+
+    ME('amc','Mất hết tư trang','Núi lở đất đá làm mất dấu cây duối vắt quần áo, nắm cơm và chiếc mũ bị mối xông nát → ông phải trần truồng bế khỉ đi về trong cảnh kiệt sức, trầy xước.')
+  )
+},
+
+/* 11 */ {title:'II. Tóm tắt (5/5): Phóng sinh & hoa tử huyền', mood:'bloom', rain:1, html:
+  SPL(SC('glowG',FG.flower),'',1,'PHẦN II · TÓM TẮT TÁC PHẨM (5/5)','Phóng sinh & <em>gặp hoa tử huyền</em>',
+    ME('gn','Quyết định phóng sinh','Khỉ cái kiên trì lẵng nhẵng bám theo dù bị ném đất đá; khỉ đực vùng vẫy cào cấu khi nghe tiếng đồng loại → ông ném nó xuống, thấy cay cay sống mũi, quyết định thả nó về với khỉ cái.')+
+    ME('gn','Gặp “muối của rừng”','Rẽ lối khác ra khỏi thung lũng tránh gặp người, ông sững sờ gặp hoa tử huyền nở rộ giữa rừng gai rồi thanh thản bước đi dưới cơn mưa xuân sắp sang Lập hạ.')
+  )
+},
+
+/* 12 - SLIDE RIÊNG TRÌNH BÀY CÂU HỎI */ {title:'III. Hệ thống 3 câu hỏi khám phá văn bản', mood:'gold', html:
+  PG(2,'PHẦN III · KHÁM PHÁ VĂN BẢN','Hệ thống <em>câu hỏi trọng tâm</em>',
+  '<div class="qwrap">'+
+    '<div class="qcard r" style="--c:'+AM+'"><div class="qnum">01</div><div class="qbody"><h3>Câu hỏi 1 · Nhan đề</h3><p>Giữa nhan đề “Muối của rừng” và nội dung câu chuyện có liên quan với nhau như thế nào?</p></div></div>'+
+    '<div class="qcard r" style="--c:'+GR+'"><div class="qnum">02</div><div class="qbody"><h3>Câu hỏi 2 · Hành trình nhân vật</h3><p>Hành trình đi săn của ông Diểu cũng là hành trình trải nghiệm và nhận thức. Bạn hãy kể tóm tắt hành trình đó bằng sơ đồ.</p></div></div>'+
+    '<div class="qcard r" style="--c:'+RD+'"><div class="qnum">03</div><div class="qbody"><h3>Câu hỏi 3 · Diễn biến tâm lí & quan điểm</h3><p>Ông Diểu đã có những ý nghĩ gì khi chứng kiến đời sống của đàn khỉ trong khu rừng mùa xuân? Bạn có đồng tình với những ý nghĩ đó không? Tại sao?</p></div></div>'+
+  '</div>')
+},
+
+/* 13 */ {title:'Câu hỏi 1 · Nghĩa thực của nhan đề', mood:'bloom', rain:1, html:
+  PG(2,'PHẦN III · CÂU HỎI 1','Giải mã nhan đề: <em>tầng nghĩa thực</em>',
+  GRD(4,
+    BC(AM,'clock','30 năm','“Cứ ba chục năm mới nở một lần”')+
+    BC(AM,'flower','Màu trắng','Sắc hoa tinh khiết giữa rừng gai')+
+    BC(AM,'salt','Vị mặn','Tên gọi dân gian là “muối của rừng”')+
+    BC(AM,'tip','Đầu tăm','Loài hoa tử huyền nhỏ bé, kì lạ')
+  ,'sm')+
+  FT('Điềm báo','Khi rừng kết muối, đó là điềm báo đất nước thanh bình, mùa màng phong túc; người nào gặp hoa ấy sẽ gặp may mắn.'))
+},
+
+/* 14 */ {title:'Câu hỏi 1 · Nghĩa biểu tượng của nhan đề', mood:'bloom', html:
+  PG(2,'PHẦN III · CÂU HỎI 1','Giải mã nhan đề: <em>tầng nghĩa biểu tượng</em>',
+  GRD(2,
+    BC(AM,'salt','“Muối”','Tinh chất kết tinh từ tự nhiên, mang vị mặn mòi, có khả năng thanh lọc, giữ gìn sự tươi mới và làm đậm đà hương vị cuộc sống.')+
+    BC(GR,'flower','“Muối của rừng”','Biểu tượng cho vẻ đẹp tinh khiết, lành thiện của thiên nhiên và “hạt muối” kết tinh trong tâm hồn con người sau khi gột rửa ích kỉ, tàn nhẫn để thức tỉnh lương tri.')
+  )+FT('Ý nghĩa','Nhan đề kết nối vẻ đẹp kì diệu của thiên nhiên với sự thanh lọc, hồi sinh phần thiện trong tâm hồn con người.'))
+},
+
+/* 15 */ {title:'Câu hỏi 1 · Liên hệ nhan đề (Phương diện 1)', mood:'gold', html:
+  PG(2,'PHẦN III · CÂU HỎI 1','Liên hệ nhan đề & nội dung <em>(Phương diện 1)</em>',
+  '<p class="lead r" style="font-style:normal"><strong>Thứ nhất:</strong> Nhan đề là đích đến của hành trình đi săn – hành trình thức tỉnh nhân tính.</p>'+
+  '<div class="fw r"><span class="chip">Tâm thế chinh phục</span><span class="ar">→</span><span class="chip">Biến cố Hõm Chết, núi lở</span><span class="ar">→</span><span class="chip">Cứu chữa & phóng sinh</span><span class="ar">→</span><span class="chip">Hoa tử huyền bạt ngàn</span></div>'+
+  '<div class="g2 r" style="flex:1;align-items:stretch">'+
+    '<div class="cd" style="border-top:6px solid var(--rd);display:flex;flex-direction:column;justify-content:center"><span class="lb" style="color:#F5A08B">Lúc vào rừng</span><p>Ông Diểu mang khẩu súng săn để hạ gục “con thú xứng tầm”, xem rừng xanh là không gian để thỏa mãn ham muốn thể hiện bản thân.</p></div>'+
+    '<div class="cd" style="border-top:6px solid var(--gr);display:flex;flex-direction:column;justify-content:center"><span class="lb" style="color:#98DFBC">Khoảnh khắc buông bỏ</span><p>Trút bỏ hoàn toàn lớp vỏ kiêu ngạo, tàn nhẫn và chọn lối đi riêng vắng người → hoa tử huyền hiện ra như sự ghi nhận, ban thưởng cho lòng thiện lương hồi sinh.</p></div>'+
+  '</div>')
+},
+
+/* 16 */ {title:'Câu hỏi 1 · Liên hệ nhan đề (Phương diện 2 & 3)', mood:'bloom', rain:1, html:
+  PG(2,'PHẦN III · CÂU HỎI 1','Liên hệ nhan đề & nội dung <em>(Phương diện 2 & 3)</em>',
+  '<div class="rows">'+
+    RT('leaf',GR,'Thứ hai · Làm nổi bật chủ đề con người và tự nhiên','Đối xử bằng bạo lực và áp đặt chỉ nhận lại cô độc, kiệt sức, hiểm nguy. Ngược lại, khi biết cúi xuống lắng nghe, xót thương và tôn trọng sự sống, thiên nhiên sẽ ban phát phúc lành.')+
+    RT('flower',AM,'Thứ ba · Tạo dư âm nghệ thuật & chiều sâu triết lí','Hình ảnh “trần truồng như thế, cô đơn như thế mà đi” dưới mưa xuân gợi sự tái sinh: mất súng, quần áo, “chiến lợi phẩm” vật chất nhưng tìm thấy bình yên, thanh thản và vị mặn mòi của tình thương.')+
+  '</div>')
+},
+
+/* 17 */ {title:'Câu hỏi 1 · Kết luận về nhan đề', mood:'bloom', rain:1, html:
+  SPL(SC('glowA',FG.final),'rv',2,'PHẦN III · CÂU HỎI 1','Kết luận: <em>Nhãn tự của tác phẩm</em>',
+    ME('amc','“Con mắt” của toàn bộ truyện','Nhan đề thâu tóm trọn vẹn hành trình của ông Diểu: từ chinh phục đến hòa hợp, từ tàn nhẫn đến bao dung, từ lầm lạc đến thức tỉnh.')+
+    '<div class="quote r">“Thiên nhiên luôn hào phóng ban tặng ‘muối’ cho đời, chỉ cần tâm hồn con người đủ sạch trong để đón nhận.”</div>'
+  )
+},
+
+/* 18 */ {title:'Câu hỏi 2 · Sơ đồ 4 chặng hành trình', mood:'gold', html:
+  PG(2,'PHẦN III · CÂU HỎI 2','Sơ đồ hành trình <em>trải nghiệm & nhận thức</em>',
+  '<div class="cv-box r"><svg class="cv" viewBox="0 0 1700 470" aria-label="Sơ đồ 4 chặng hành trình của ông Diểu">'+
+    '<defs><linearGradient id="cg4" gradientUnits="userSpaceOnUse" x1="210" x2="1490">'+
+      '<stop offset="0" stop-color="#DA6449"/><stop offset=".45" stop-color="#DA6449"/>'+
+      '<stop offset=".55" stop-color="#E5B24E"/><stop offset=".7" stop-color="#82C6A3"/><stop offset="1" stop-color="#82C6A3"/>'+
+    '</linearGradient></defs>'+
+    '<path d="M850 48V455" stroke="#E5B24E" stroke-dasharray="8 10" stroke-opacity=".55" fill="none" class="mm-line"/>'+
+    '<rect x="520" y="0" width="660" height="52" rx="26" fill="rgba(229,178,78,.16)" stroke="#E5B24E" stroke-width="2"/>'+
+    '<text x="850" y="37" text-anchor="middle" style="font:700 32px var(--sn);fill:#E5B24E">BƯỚC NGOẶT THỨC TỈNH LƯƠNG TRI</text>'+
+    '<path class="dw" d="M210 165 C410 165 440 285 635 285 S860 205 1065 205 1290 95 1490 95" fill="none" stroke="url(#cg4)" stroke-width="8" stroke-linecap="round"/>'+
+    R(P4,(q,i)=>`<circle style="--d:${i}" cx="${q[0]}" cy="${q[1]}" r="36" fill="${i<2?RD:GR}"/>
+      <text class="n" x="${q[0]}" y="${q[1]+13}">${i+1}</text>
+      <text class="md" x="${q[0]}" y="${q[1]-50}" text-anchor="middle">${M4[i]}</text>
+      <text class="t1" x="${q[0]}" y="${q[1]+86}" text-anchor="middle">${N4[i]}</text>
+      <text class="t2" x="${q[0]}" y="${q[1]+126}" text-anchor="middle">${S4[i]}</text>`)
+  +'</svg></div>'+
+  FT('Mạch chuyển biến','Từ tâm thế kẻ đi săn tự tin, áp đặt → trải qua biến cố và kiệt sức → thấu cảm, phóng sinh và thanh thản hòa hợp cùng thiên nhiên.'))
+},
+
+/* 19 */ {title:'Câu hỏi 2 · Chặng 1 & Chặng 2', mood:'red', html:
+  PG(2,'PHẦN III · CÂU HỎI 2','Chi tiết sơ đồ: <em>Chặng 1 & Chặng 2</em>',
+  '<div class="cz-wrap">'+
+    CZ('rd','1. RA RỪNG SĂN BẮN & GÂY RA BIẾN CỐ',
+      'Mang súng vào rừng xuân, bắn trúng vai khỉ đực; bực mình ném súng, khỉ con từ mô đá ra túm dây súng kéo lao xuống vực Hõm Chết.',
+      'Từ sự tự tin, tính toán như người đi săn, ông nảy sinh chút xót xa khi thấy khỉ cái chăm con rồi bất ngờ, kinh hoàng khi mất súng nơi vực sâu sương mù.')+
+    CZ('amc','2. TRÈO NÚI BẮT KHỈ & RƠI VÀO CẢNH TRẦN TRỤI',
+      'Thấy khỉ đực bị thương trên mỏm đá, cởi giày và quần áo ngoài leo lên bắt; khi xuống núi gặp đá lở nên mất quần áo, mũ và nắm cơm.',
+      'Kiệt sức, trầy xước; nhận ra thân thể già nua, trần trụi, nhỏ bé và tình thế lố bịch của mình trước thiên nhiên.')+
+  '</div>')
+},
+
+/* 20 */ {title:'Câu hỏi 2 · Chặng 3 & Chặng 4', mood:'bloom', rain:1, html:
+  PG(2,'PHẦN III · CÂU HỎI 2','Chi tiết sơ đồ: <em>Chặng 3 & Chặng 4</em>',
+  '<div class="cz-wrap">'+
+    CZ('gn','3. CỨU CHỮA & THẤU CẢM TÌNH LOÀI VẬT',
+      'Đắp lá cỏ Lào cầm máu, dùng quần lót băng vết thương cho khỉ đực; chứng kiến khỉ cái bám theo dai dẳng, khỉ đực cào cấu đòi về đàn.',
+      'Động lòng trắc ẩn trước tiếng rên đau đớn như trẻ con của khỉ đực; thấy cay cay sống mũi, xấu hổ trước tình cảm gắn bó, hi sinh và trách nhiệm của loài vật.')+
+    CZ('gn','4. PHÓNG SINH & GẶP “MUỐI CỦA RỪNG”',
+      'Thả khỉ đực về với khỉ cái; rẽ lối khác ra khỏi thung lũng, gặp loài hoa tử huyền nở rộ giữa mưa xuân khi sắp sang Lập hạ.',
+      'Buông bỏ tâm thế kẻ săn bắt, phục thiện; ngỡ ngàng và thanh thản đón nhận vẻ đẹp, sự hài hòa của thiên nhiên.')+
+  '</div>')
+},
+
+/* 21 */ {title:'Câu hỏi 3 · Ý nghĩ trước khỉ đầu đàn & khỉ đực', mood:'red', html:
+  PG(2,'PHẦN III · CÂU HỎI 3','Ý nghĩ của ông Diểu: <em>Khỉ đầu đàn & Khỉ đực</em>',
+  '<div class="g2 r" style="flex:1;align-items:stretch">'+
+    '<div class="bc l" style="--c:'+AM+'"><div class="ib">'+I('monkey')+'</div><h3>Trước con khỉ đầu đàn</h3><p class="t">Xuất hiện đầy tự tin và nhanh chóng biến mất → ông vừa thán phục sự nhanh nhẹn dẻo dai, vừa thoáng xót xa, hụt hẫng vì <em>“số phận của bậc đế vương không trùng với số phận ông”</em> (con mồi lớn đã tuột khỏi tầm ngắm).</p></div>'+
+    '<div class="bc l" style="--c:'+RD+'"><div class="ib">'+I('gun')+'</div><h3>Trước con khỉ đực (khỉ bố)</h3><p class="t">Gán nhãn cay nghiệt: <em>“Đồ phong tình phóng đãng! Vị gia trưởng cộc cằn! Nhà lập pháp bẩn thỉu! Tên bạo chúa khốn nạn!”</em>. Quy chụp việc bứt quả ném cho vợ con là <em>“thật là đê tiện”</em> để biện minh cho hành động bóp cò.</p></div>'+
+  '</div>')
+},
+
+/* 22 */ {title:'Câu hỏi 3 · Ý nghĩ trước con khỉ cái', mood:'red', html:
+  PG(2,'PHẦN III · CÂU HỎI 3','Ý nghĩ của ông Diểu: <em>Trước con khỉ cái (khỉ mẹ)</em>',
+  '<div class="rows">'+
+    RT('monkey',AM,'Lúc đầu · Áp đặt xen lẫn cảm thông','Thấy khỉ cái canh gác mà xao nhãng, ông cho rằng “giống cái bao giờ cũng dễ phân tâm” và “với giống cái thì thân thể mình là quan trọng nhất” — vừa có phần cảm thông (“Điều ấy thật giản dị và đẹp”), vừa mang tính áp đặt chủ quan.')+
+    RT('heart',RD,'Về sau · Từ nghi ngờ đến ngậm ngùi khâm phục','Thấy khỉ cái liều mình cứu chồng, ông nổi giận: “Đồ gian dối, mày chứng minh tấm lòng cao thượng hệt như một bà trưởng giả! Sự tan rã đạo đức bắt đầu từ những tấn kịch thế này…”. Ngay sau đó, ông ngậm ngùi thừa nhận “lòng tận tụy, thủy chung của khỉ” vượt xa đôi chân thấp khớp của mình.')+
+  '</div>')
+},
+
+/* 23 */ {title:'Câu hỏi 3 · Ý nghĩ trước khỉ con & Sự thức tỉnh', mood:'green', html:
+  SPL(SC('glowG',FG.family),'',2,'PHẦN III · CÂU HỎI 3','Ý nghĩ trước <em>con khỉ con</em>',
+    ME('amc','Sự non nớt và lòng liều lĩnh','Ông nhận thấy sự non nớt, thiếu kinh nghiệm khi nó liều lĩnh kéo dây súng lăn xuống vực sâu.')+
+    ME('gn','Nỗi day dứt về trách nhiệm','Từ cái chết của khỉ con và sự gắn bó của gia đình khỉ, ông day dứt nhận ra trách nhiệm nặng nề đè lên lưng mọi sinh vật.')+
+    '<div class="quote r">Chỉ bằng sự chân thành, ta mới nhận ra vẻ đẹp cao quý và bình đẳng của mọi sự sống.</div>'
+  )
+},
+
+/* 24 */ {title:'Câu hỏi 3 · Quan điểm cá nhân (Có đồng tình?)', mood:'green', html:
+  PG(2,'PHẦN III · CÂU HỎI 3','Quan điểm cá nhân: <em>Có đồng tình không? Vì sao?</em>',
+  '<p class="lead r" style="font-style:normal"><strong>Không hoàn toàn đồng tình</strong> với ý nghĩ ban đầu, nhưng <strong>trân trọng sự thức tỉnh</strong> ở phần sau:</p>'+
+  '<div class="g2 r" style="flex:1;align-items:stretch">'+
+    '<div class="cd" style="border-top:7px solid var(--rd);display:flex;flex-direction:column;justify-content:center"><span class="lb" style="color:#F5A08B">1. Phán xét ban đầu áp đặt, chủ quan</span><p>Lấy thước đo con người phán xét tự nhiên; gán các khái niệm đạo đức xã hội (“gia trưởng”, “đê tiện”, “giả dối như bà trưởng giả”) để “tô vẽ” tội lỗi, giảm cảm giác tội lỗi khi làm hại chúng.</p></div>'+
+    '<div class="cd" style="border-top:7px solid var(--gr);display:flex;flex-direction:column;justify-content:center"><span class="lb" style="color:#98DFBC">2. Thực tế đàn khỉ “giải ảo” & đánh thức lương tri</span><p>Tình cảm sống chết của gia đình khỉ phá vỡ mọi lí lẽ ngụy biện. Từ khinh miệt, ông chuyển sang bàng hoàng, xót thương, tự thấy “lố bịch” — gạt bỏ cái tôi kiêu ngạo để nhìn tự nhiên chân thành.</p></div>'+
+  '</div>')
+},
+
+/* 25 */ {title:'Câu hỏi 3 · Kết luận', mood:'gold', html:
+  SPL(SC('glowA',FG.family),'rv',2,'PHẦN III · CÂU HỎI 3','Kết luận: <em>Đấu tranh nội tâm & lời nhắc nhở</em>',
+    ME('amc','Bản chất những ý nghĩ mâu thuẫn','Là quá trình đấu tranh nội tâm gay gắt giữa bản năng chiếm đoạt và lương tri nhân bản trong ông Diểu.')+
+    '<div class="quote r">Đừng vội dùng định kiến của bản thân để phán xét thế giới xung quanh, bởi đôi khi chính thế giới tự nhiên hồn nhiên, thủy chung ấy lại là tấm gương soi rọi và thức tỉnh phần người tốt đẹp nhất trong mỗi chúng ta.</div>'
+  )
+},
+
+/* 26 */ {title:'IV. Tổng kết giá trị nội dung & nghệ thuật', mood:'green', html:
+  PG(3,'PHẦN IV · TỔNG KẾT','Giá trị <em>nội dung & nghệ thuật</em>',
+  '<div class="g2 r" style="flex:1;align-items:stretch">'+
+    '<div class="bc l" style="--c:'+GR+'"><div class="ib">'+I('leaf')+'</div><h3>Giá trị nội dung</h3><p class="t">• Thể hiện quan niệm sâu sắc về mối quan hệ hòa hợp giữa con người với tự nhiên.<br>• Khắc họa hành trình gột rửa ích kỉ, phục thiện và khẳng định bản tính tốt đẹp của con người.</p></div>'+
+    '<div class="bc l" style="--c:'+AM+'"><div class="ib">'+I('mist')+'</div><h3>Giá trị nghệ thuật</h3><p class="t">• Cách kể chuyện từ nhiều điểm nhìn, ngôn ngữ giàu tính đối thoại.<br>• Bút pháp cô đọng kết hợp yếu tố kì ảo (Hõm Chết, núi lở, hoa tử huyền) giàu chiều sâu triết lí.</p></div>'+
+  '</div>')
+},
+
+/* 27 */ {title:'IV. Hệ thống biểu tượng đặc sắc', mood:'bloom', rain:1, html:
+  PG(3,'PHẦN IV · TỔNG KẾT','Giải mã <em>hệ thống biểu tượng</em>',
+  GRD(2,
+    RT('gun',RD,'Khẩu súng hai nòng','Bạo lực và tâm thế kiêu ngạo của kẻ đi chinh phục, áp đặt tự nhiên.')+
+    RT('cliff',RD,'Vực sâu Hõm Chết','Sự cảnh báo, trừng phạt của tự nhiên trước hành vi xâm hại sự sống.')+
+    RT('person',AM,'Trạng thái trần truồng','Trút bỏ lớp vỏ kiêu ngạo, định kiến để trở về bản ngã thuần khiết, tái sinh.')+
+    RT('flower',GR,'Hoa tử huyền (“Muối của rừng”)','Kết tinh của cái thiện; phần thưởng của tạo hóa dành cho lương tri thức tỉnh.')
+  ))
+},
+
+/* 28 */ {title:'IV. Sơ đồ tư duy hệ thống hóa toàn bài', mood:'bloom', rain:1, cls:'mmS', html:
+  TOP(3,'PHẦN IV · SƠ ĐỒ TƯ DUY HỆ THỐNG HÓA')+
+  '<svg aria-hidden="true"><g stroke="#E5B24E" stroke-opacity=".62" stroke-width="3.5" class="mm-line">'+
+    '<line x1="850" y1="450" x2="740" y2="305"/><line x1="1070" y1="450" x2="1180" y2="305"/>'+
+    '<line x1="850" y1="650" x2="740" y2="785"/><line x1="1070" y1="650" x2="1180" y2="785"/>'+
+  '</g></svg>'+
+  '<svg class="rg" viewBox="0 0 490 490" aria-hidden="true"><circle cx="245" cy="245" r="236" fill="none" stroke="#E5B24E" stroke-opacity=".48" stroke-width="3.5" stroke-dasharray="6 14"/></svg>'+
+  '<div class="ct r"><b>Muối của rừng</b><span>Nguyễn Huy Thiệp</span></div>'+
+  MX('left:60px;top:135px','I. Tác giả & tác phẩm',['Nguyễn Huy Thiệp (1950–2021) · ĐHSP 1972','Sắc lạnh · cô đọng · giàu tính đối thoại','Sáng tác 1986 · báo Văn nghệ 1987'])+
+  MX('right:60px;top:135px','II. Tóm tắt cốt truyện',['Đi săn → bắn khỉ đực → biến cố Hõm Chết','Cứu chữa → cảnh trần truồng → phóng sinh','Gặp hoa tử huyền nở rộ trong mưa xuân'])+
+  MX('left:60px;top:655px','III. Khám phá 3 câu hỏi',['Nhan đề: hoa tử huyền = nhãn tự tác phẩm','Sơ đồ 4 chặng trải nghiệm & nhận thức','Ý nghĩ về đàn khỉ: định kiến → thức tỉnh'])+
+  MX('right:60px;top:655px','IV. Thông điệp & biểu tượng',['Sống hài hòa, tôn trọng thế giới tự nhiên','Súng săn · Vực Hõm Chết · Trần truồng','Hoa tử huyền = kết tinh của cái thiện'])
+}
+];
+
+/* ===== Dựng DOM + hạt đom đóm + cánh hoa tử huyền + mưa xuân ===== */
+const CV=$('#cv');
+CV.insertAdjacentHTML('afterend',R(SLIDES,s=>`<section class="s${s.cls?' '+s.cls:''}" data-mood="${s.mood||'gold'}" data-rain="${s.rain?1:0}" data-title="${s.title}">${s.html}</section>`));
+$('#pt').innerHTML=R([...Array(16)],(_,i)=>`<i style="left:${(i*173+40)%96}%;bottom:${2+i*17%28}%;--x:${(i%2?1:-1)*(45+i*8)}px;animation-duration:${7+i%5*2}s;animation-delay:-${i*1.1}s"></i>`);
+$('#petals').innerHTML=R([...Array(18)],(_,i)=>`<b style="left:${(i*5.6+2)%96}%;--dx:${(i%2?1:-1)*(60+i*11)}px;animation-duration:${10+i%6*2.1}s;animation-delay:-${i*1.4}s"></b>`);
+$('#rain').innerHTML=R([...Array(26)],(_,i)=>`<s style="left:${(i*3.9+1)%100}%;animation-duration:${1.1+(i%5)*.22}s;animation-delay:-${(i*.19).toFixed(2)}s"></s>`);
+
+/* ===== Điều hướng, 8 chuyển cảnh, hiệu ứng 3D Tilt trên thẻ, Overview ===== */
+const S=$$('.s'),N=S.length,G=$('#G'),APP=$('#APP');
+const TRS=[0,1,2,6,4,3,1,5,7,4,1,2,6,4,1,5,3,7,1,4,6,3,5,2,4,1,7,0],OUT=[0,1,0,0,4,0,0,0];
+const MOODS={
+  gold:'rgba(229,178,78,.32)',
+  red:'rgba(218,100,73,.34)',
+  green:'rgba(130,198,163,.30)',
+  bloom:'rgba(241,236,224,.28)'
+};
+let n=0,tm;
+S.forEach((s,i)=>{
+  const k=TRS[i%TRS.length];
+  s.style.setProperty('--a','t'+k);
+  s.style.setProperty('--o','o'+OUT[k]);
+  $$('.r',s).forEach((e,j)=>e.style.setProperty('--d',j));
+});
+
+/* Hiệu ứng 3D Tilt & ánh sáng nội bộ bám chuột trên các ô nội dung */
+G.addEventListener('mousemove',e=>{
+  const card=e.target.closest('.cd,.bc,.qcard');
+  if(!card)return;
+  const r=card.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+  card.style.setProperty('--cx',(px*100).toFixed(1)+'%');
+  card.style.setProperty('--cy',(py*100).toFixed(1)+'%');
+  card.style.setProperty('--ry',((px-.5)*5).toFixed(2)+'deg');
+  card.style.setProperty('--rx',((.5-py)*4).toFixed(2)+'deg');
+});
+G.addEventListener('mouseout',e=>{
+  const card=e.target.closest('.cd,.bc,.qcard');
+  if(card&&!card.contains(e.relatedTarget)){
+    card.style.setProperty('--rx','0deg');
+    card.style.setProperty('--ry','0deg');
+  }
+});
+
+const OVG=$('#ovg');
+OVG.innerHTML=R(S,(s,i)=>`<button class="ov-item" data-i="${i}"><b>SLIDE ${i+1}</b><span>${s.dataset.title||('Slide '+(i+1))}</span></button>`);
+OVG.addEventListener('click',e=>{
+  const b=e.target.closest('.ov-item');
+  if(!b)return;
+  toggleOv(false);
+  go(+b.dataset.i);
+});
+
+function go(i,first){
+  const o=n;
+  n=Math.max(0,Math.min(N-1,i));
+  G.style.setProperty('--dir',n>=o?1:-1);
+  S.forEach(s=>s.classList.remove('out','on'));
+  if(o!==n&&!first){
+    S[o].classList.add('out');
+    clearTimeout(tm);
+    tm=setTimeout(()=>S[o].classList.remove('out'),580);
+  }
+  void S[n].offsetWidth;
+  S[n].classList.add('on');
+  G.dataset.n=n;APP.dataset.n=n;
+  APP.style.setProperty('--p',n);
+  const md=S[n].dataset.mood||'gold';
+  document.documentElement.style.setProperty('--mood',MOODS[md]||MOODS.gold);
+  APP.dataset.bloom=(md==='bloom')?'1':'0';
+  APP.dataset.rain=S[n].dataset.rain||'0';
+  $('#cn').textContent=`${n+1} / ${N}`;
+  $('#pg i').style.width=((n+1)/N*100)+'%';
+  $$('.ov-item').forEach((el,idx)=>el.classList.toggle('cur',idx===n));
+  try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+}
+
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+
+function fit(){
+  const vv=window.visualViewport;
+  const w=(vv?vv.width:window.innerWidth)||document.documentElement.clientWidth||1920;
+  const h=(vv?vv.height:window.innerHeight)||document.documentElement.clientHeight||1080;
+  document.documentElement.style.setProperty('--vh',(h*0.01)+'px');
+  G.style.setProperty('--sc',Math.min(w/1920,h/1080));
+}
+
+function setIosFullscreen(on){
+  document.body.classList.toggle('ios-fs',on);
+  $('#bf').title=on?'Thoát toàn màn hình':'Toàn màn hình (F)';
+  if(on){
+    try{window.scrollTo(0,1)}catch(e){}
+    if(screen.orientation&&screen.orientation.lock){
+      screen.orientation.lock('landscape').catch(()=>{});
+    }
+    if(isIOS&&!isStandalone){
+      const tip=$('#ios-tip');
+      tip.classList.add('show');
+      clearTimeout(tip._t);
+      tip._t=setTimeout(()=>tip.classList.remove('show'),7000);
+    }
+  }else{
+    $('#ios-tip').classList.remove('show');
+    if(screen.orientation&&screen.orientation.unlock){
+      try{screen.orientation.unlock()}catch(e){}
+    }
+  }
+  setTimeout(fit,120);
+}
+
+function fs(){
+  const docEl=document.documentElement;
+  const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  const reqFs=docEl.requestFullscreen||docEl.webkitRequestFullscreen||docEl.webkitEnterFullscreen;
+  const exitFs=document.exitFullscreen||document.webkitExitFullscreen;
+  if(fsEl&&exitFs){
+    try{exitFs.call(document)}catch(e){}
+    setIosFullscreen(false);
+    return;
+  }
+  if(reqFs&&!isIOS){
+    try{
+      const p=reqFs.call(docEl);
+      if(p&&p.catch)p.catch(()=>setIosFullscreen(!document.body.classList.contains('ios-fs')));
+      return;
+    }catch(e){}
+  }
+  if(reqFs&&isIOS){
+    try{
+      const p=reqFs.call(docEl);
+      if(p&&p.catch){p.catch(()=>setIosFullscreen(!document.body.classList.contains('ios-fs')))}
+      else{setIosFullscreen(!document.body.classList.contains('ios-fs'))}
+      return;
+    }catch(e){}
+  }
+  setIosFullscreen(!document.body.classList.contains('ios-fs'));
+}
+function toggleOv(force){
+  const ov=$('#ov');
+  const open=typeof force==='boolean'?force:!ov.classList.contains('open');
+  ov.classList.toggle('open',open);
+  ov.setAttribute('aria-hidden',open?'false':'true');
+}
+
+$('#bp').addEventListener('click',()=>go(n-1));
+$('#bn').addEventListener('click',()=>go(n+1));
+$('#bo').addEventListener('click',()=>toggleOv());
+$('#ovc').addEventListener('click',()=>toggleOv(false));
+$('#bf').addEventListener('click',fs);
+$('#ios-tip-x').addEventListener('click',()=>$('#ios-tip').classList.remove('show'));
+document.addEventListener('webkitfullscreenchange',()=>{
+  const active=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  $('#bf').title=active?'Thoát toàn màn hình (Esc)':'Toàn màn hình (F)';
+  fit();
+});
+if(isStandalone){document.body.classList.add('ios-fs')}
+
+addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='Escape'&&$('#ov').classList.contains('open')){toggleOv(false);return}
+  if(k==='o'||k==='O'){e.preventDefault();toggleOv();return}
+  if($('#ov').classList.contains('open'))return;
+  const f={ArrowRight:1,ArrowDown:1,PageDown:1,' ':1,Enter:1},b={ArrowLeft:1,ArrowUp:1,PageUp:1,Backspace:1};
+  if(f[k]){if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;e.preventDefault();go(n+1)}
+  else if(b[k]){e.preventDefault();go(n-1)}
+  else if(k==='Home')go(0);
+  else if(k==='End')go(N-1);
+  else if(k==='f'||k==='F')fs();
+});
+
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{
+  if(tx===null||$('#ov').classList.contains('open'))return;
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))go(n+(dx<0?1:-1));
+  tx=ty=null;
+},{passive:true});
+
+addEventListener('mousemove',e=>{
+  const x=e.clientX/window.innerWidth,y=e.clientY/window.innerHeight;
+  APP.style.setProperty('--mx',(x-.5)*2);
+  APP.style.setProperty('--my',(y-.5)*2);
+  APP.style.setProperty('--sx',(x*100).toFixed(1)+'%');
+  APP.style.setProperty('--sy',(y*100).toFixed(1)+'%');
+});
+addEventListener('resize',fit);
+document.addEventListener('fullscreenchange',()=>{
+  $('#bf').title=document.fullscreenElement?'Thoát toàn màn hình (Esc)':'Toàn màn hình (F)';
+  fit();
+});
+fit();
+requestAnimationFrame(fit);
+window.addEventListener('load',fit);
+window.addEventListener('orientationchange',()=>setTimeout(fit,150));
+if(window.visualViewport)window.visualViewport.addEventListener('resize',fit);
+go((parseInt(location.hash.slice(1))||1)-1,true);
+</script>
+</body>
+</html>
